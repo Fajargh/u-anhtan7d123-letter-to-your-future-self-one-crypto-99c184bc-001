@@ -1,10 +1,17 @@
 """Letter to Your Future Self: One Crypto Lesson.
 
 Writes one short personal letter (1-500 characters) to /output/entry.txt.
+
+The letter's core lesson: never let a red candle decide for you.
+When the chart is bleeding red and panic sets in, wait for daylight
+and a clear head before acting — the loss you avoid may be small,
+but the lesson is not.
 """
 
 import os
 
+# The letter is built on a single moment: the 2 a.m. panic sell,
+# when a bleeding-red chart and a shaking thumb almost won.
 LETTER = (
     "Dear future me,\n"
     "\n"
@@ -22,7 +29,9 @@ LETTER = (
 
 def main() -> None:
     text = LETTER
-    assert 1 <= len(text) <= 500, f"letter must be 1-500 chars, got {len(text)}"
+    assert 1 <= len(text) <= 500, (
+        f"letter must be within the 1-500 char limit, got {len(text)} chars"
+    )
     assert text.strip(), "letter must not be only whitespace"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
